@@ -28,6 +28,27 @@ With the module:
 
 ## Installation
 
+The module is not on Packagist. Add the GitHub repository to the
+site's `composer.json`:
+
+```json
+"repositories": [
+    {
+        "name": "strip_tracking_params",
+        "type": "vcs",
+        "url": "https://github.com/reload/strip-tracking-params",
+        "no-api": true,
+        "only": ["reload/strip_tracking_params"]
+    }
+]
+```
+
+`no-api` makes Composer read the repository with git rather than
+through the GitHub API, which has a low rate limit for builds that are
+not logged in. `only` keeps the entry from providing any other package.
+
+Then require and enable it:
+
 ```shell
 composer require reload/strip_tracking_params
 drush pm:install strip_tracking_params
