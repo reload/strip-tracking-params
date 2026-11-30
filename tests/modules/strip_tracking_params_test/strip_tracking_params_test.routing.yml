@@ -1,0 +1,16 @@
+---
+strip_tracking_params_test.page:
+  path: '/strip-tracking-params-test'
+  defaults:
+    _controller: '\Drupal\strip_tracking_params_test\Controller\TestController::page'
+  requirements:
+    # Test pages for anonymous requests, like the page cache serves.
+    _access: 'TRUE'
+
+strip_tracking_params_test.redirect:
+  path: '/strip-tracking-params-test/redirect'
+  defaults:
+    _controller: '\Drupal\strip_tracking_params_test\Controller\TestController::redirect'
+  requirements:
+    # Test pages for anonymous requests, like the page cache serves.
+    _access: 'TRUE'

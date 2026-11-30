@@ -1,0 +1,6 @@
+---
+name: Strip tracking parameters
+type: module
+description: 'Removes tracking query parameters, such as utm_source and fbclid, before Drupal and its page cache see them.'
+package: Performance and scalability
+core_version_requirement: ^11.4

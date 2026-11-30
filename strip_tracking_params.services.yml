@@ -1,0 +1,38 @@
+---
+parameters:
+  # Query parameters to remove, matched case-insensitively. A site changes
+  # them by setting these parameters in its own services.yml.
+  strip_tracking_params.names:
+    - _ga
+    - _gl
+    - _hsenc
+    - _hsmi
+    - dclid
+    - fbclid
+    - gbraid
+    - gclid
+    - gclsrc
+    - igshid
+    - li_fat_id
+    - mc_cid
+    - mc_eid
+    - mkt_tok
+    - msclkid
+    - srsltid
+    - ttclid
+    - twclid
+    - wbraid
+    - yclid
+  # Name prefixes to remove: Google Analytics' utm_ and Matomo's mtm_ and pk_.
+  strip_tracking_params.prefixes:
+    - mtm_
+    - pk_
+    - utm_
+
+services:
+  http_middleware.strip_tracking_params:
+    class: Drupal\strip_tracking_params\StackMiddleware\StripTrackingParams
+    arguments: ['%strip_tracking_params.names%', '%strip_tracking_params.prefixes%']
+    tags:
+      # Before the page cache (200), so it keys on the URL without them.
+      - { name: http_middleware, priority: 210 }

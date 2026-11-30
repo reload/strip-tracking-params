@@ -1,0 +1,6 @@
+---
+name: Strip tracking parameters test
+type: module
+description: 'Routes for the Strip tracking parameters tests.'
+package: Testing
+hidden: true

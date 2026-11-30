@@ -1,0 +1,92 @@
+{
+  "name": "reload/strip_tracking_params",
+  "description": "Removes tracking query parameters, such as utm_source and fbclid, before Drupal and its page cache see them.",
+  "type": "drupal-module",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": "^8.3",
+    "drupal/core": "^11.4"
+  },
+  "require-dev": {
+    "composer/installers": "^2.3",
+    "drupal/coder": "^8.3.30 || ^9.0",
+    "drupal/core-composer-scaffold": "^11.4",
+    "drupal/core-dev": "^11.4",
+    "drupal/core-recommended": "^11.4",
+    "mglaman/phpstan-drupal": "^2.0",
+    "phpstan/phpstan": "^2.1"
+  },
+  "repositories": [
+    {
+      "type": "composer",
+      "url": "https://packages.drupal.org/8"
+    }
+  ],
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "config": {
+    "vendor-dir": "drupal/vendor",
+    "sort-packages": true,
+    "allow-plugins": {
+      "composer/installers": true,
+      "drupal/core-composer-scaffold": true,
+      "drupal/core-project-message": true,
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "phpstan/extension-installer": true,
+      "php-http/discovery": true,
+      "tbachert/spi": true,
+      "symfony/runtime": true
+    }
+  },
+  "extra": {
+    "drupal-scaffold": {
+      "locations": {
+        "project-root": "drupal/",
+        "web-root": "drupal/web/"
+      }
+    },
+    "installer-paths": {
+      "drupal/web/core": [
+        "type:drupal-core"
+      ],
+      "drupal/web/libraries/{$name}": [
+        "type:drupal-library"
+      ],
+      "drupal/web/modules/contrib/{$name}": [
+        "type:drupal-module"
+      ],
+      "drupal/web/profiles/contrib/{$name}": [
+        "type:drupal-profile"
+      ],
+      "drupal/web/themes/contrib/{$name}": [
+        "type:drupal-theme"
+      ],
+      "drupal/recipes/{$name}": [
+        "type:drupal-recipe"
+      ]
+    }
+  },
+  "scripts": {
+    "post-autoload-dump": [
+      "mkdir -p drupal/web/modules/strip_tracking_params drupal/web/sites/simpletest",
+      "for item in src tests *.yml; do ln -sfn ../../../../$item drupal/web/modules/strip_tracking_params/$item; done"
+    ],
+    "lint": [
+      "@lint:markdown",
+      "@lint:yaml",
+      "@lint:actions",
+      "@lint:commits"
+    ],
+    "lint:markdown": "docker compose run --rm markdownlint $(git ls-files '*.md' ':!:CHANGELOG.md')",
+    "lint:yaml": "docker compose run --rm yamllint --strict .",
+    "lint:actions": "docker compose run --rm actionlint -color",
+    "lint:commits": "docker compose run --rm commitlint --from \"${COMMITLINT_FROM:-main}\" --to HEAD --verbose"
+  },
+  "scripts-descriptions": {
+    "lint": "Run all linters in Docker",
+    "lint:markdown": "Lint the Markdown files",
+    "lint:yaml": "Lint the YAML files",
+    "lint:actions": "Lint the GitHub Actions workflows",
+    "lint:commits": "Lint the commit messages since COMMITLINT_FROM (default main)"
+  }
+}
