@@ -2,6 +2,9 @@
 name: Release
 on:
   push:
+    # Not tags: the dry run would take the tag for a release branch.
+    branches:
+      - '**'
 
 permissions:
   contents: write
