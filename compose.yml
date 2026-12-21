@@ -2,7 +2,7 @@
 # The linters `composer lint` and CI run; Dependabot keeps the tags current.
 services:
   markdownlint:
-    image: davidanson/markdownlint-cli2:v0.24.2
+    image: davidanson/markdownlint-cli2:v0.25.0
     volumes:
       - .:/workdir
     working_dir: /workdir
